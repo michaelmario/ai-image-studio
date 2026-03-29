@@ -1,0 +1,79 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model GeneratedImage {
+  id          String   @id @default(cuid())
+  prompt      String
+  imageData   String   // Base64 encoded image
+  size        String   // e.g., "1024x1024"
+  style       String?
+  quality     String?
+  seed        Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  isFavorite  Boolean  @default(false)
+  
+  // Relations
+  characterId String?
+  character   Character?  @relation(fields: [characterId], references: [id])
+  brandId     String?
+  brand       Brand?      @relation(fields: [brandId], references: [id])
+  projectId   String?
+  project     Project?    @relation(fields: [projectId], references: [id])
+  
+  // For image editing
+  parentImageId String?
+  editType      String?   // "background", "style", "lighting", "elements", "composition"
+  
+  // For YouTube thumbnails
+  isThumbnail   Boolean   @default(false)
+  thumbnailText String?
+}
+
+model Character {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  referenceImage String?  // Base64 encoded reference image
+  seed        Int?        // Seed for consistency
+  style       String?     // Character style notes
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  images      GeneratedImage[]
+}
+
+model Brand {
+  id          String   @id @default(cuid())
+  name        String
+  logo        String?  // Base64 encoded logo
+  primaryColor String?
+  secondaryColor String?
+  accentColor  String?
+  style       String?   // Brand style guidelines
+  fontPreference String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  images      GeneratedImage[]
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  type        String   // "general", "character", "brand", "thumbnail"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  images      GeneratedImage[]
+}
