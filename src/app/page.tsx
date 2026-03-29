@@ -177,9 +177,9 @@ export default function Home() {
   const [projects, setProjects] = useState<Project[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [selectedImage, setSelectedImage] = useState<GeneratedImage | null>(null)
-  const [selectedCharacter, setSelectedCharacter] = useState<string>('')
-  const [selectedBrand, setSelectedBrand] = useState<string>('')
-  const [selectedProject, setSelectedProject] = useState<string>('')
+  const [selectedCharacter, setSelectedCharacter] = useState<string>('none')
+  const [selectedBrand, setSelectedBrand] = useState<string>('none')
+  const [selectedProject, setSelectedProject] = useState<string>('none')
   
   // Character creation state
   const [isCharacterDialogOpen, setIsCharacterDialogOpen] = useState(false)
@@ -272,9 +272,9 @@ export default function Home() {
           prompt: finalPrompt,
           size,
           style: style !== 'none' ? style : null,
-          characterId: selectedCharacter || null,
-          brandId: selectedBrand || null,
-          projectId: selectedProject || null,
+          characterId: selectedCharacter !== 'none' ? selectedCharacter : null,
+          brandId: selectedBrand !== 'none' ? selectedBrand : null,
+          projectId: selectedProject !== 'none' ? selectedProject : null,
           isThumbnail: mode === 'thumbnail',
           thumbnailText: mode === 'thumbnail' ? thumbnailText : null,
         }),
@@ -612,7 +612,7 @@ export default function Home() {
                         <SelectValue placeholder="Select character..." />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">None</SelectItem>
+                        <SelectItem value="none">None</SelectItem>
                         {characters.map((c) => (
                           <SelectItem key={c.id} value={c.id}>
                             {c.name}
@@ -628,7 +628,7 @@ export default function Home() {
                         <SelectValue placeholder="Select brand..." />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">None</SelectItem>
+                        <SelectItem value="none">None</SelectItem>
                         {brands.map((b) => (
                           <SelectItem key={b.id} value={b.id}>
                             {b.name}
@@ -1225,7 +1225,7 @@ export default function Home() {
                         <SelectValue placeholder="Select brand..." />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">None</SelectItem>
+                        <SelectItem value="none">None</SelectItem>
                         {brands.map((b) => (
                           <SelectItem key={b.id} value={b.id}>
                             {b.name}
